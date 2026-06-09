@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votre panier · Vinifera Shop</title>
+<style>
+  :root{
+    --dark:#1c1610;--wine:#3a1c1c;--gold:#b8893b;--gold-soft:#cda35a;
+    --cream:#f7f3ec;--tile:#efe9dd;--panel:#fbf8f2;--paper:#fff;--ink:#211b14;
+    --muted:#6b6258;--line:#e3dccf;--line-strong:#d3c9b7;--green:#2f6b46;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:600}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:rgba(247,243,236,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:Georgia,serif;font-size:22px;letter-spacing:3px;color:var(--dark);font-weight:bold;text-decoration:none}
+  h1{font-size:32px;color:var(--dark);margin:28px 0 6px}
+
+  .freebar{padding:14px 0 6px;margin:10px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .freebar .txt{font-size:14px;margin-bottom:10px}.freebar .txt b{color:var(--green)}
+  .track{height:9px;background:#e7ddcc;border-radius:6px;overflow:hidden}
+  .fill{height:100%;width:74%;background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+
+  .layout{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;padding-bottom:42px}
+
+  .item{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .item .ph{width:64px;height:80px;background:var(--tile);border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .item .ph img{max-width:72%;max-height:88%;object-fit:contain;mix-blend-mode:multiply}
+  .item h3{font-size:16px;color:var(--dark)}
+  .item .m{font-size:12px;color:var(--muted)}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:6px;margin-top:8px}
+  .qty button{border:none;background:none;font-size:16px;padding:4px 12px;cursor:pointer}
+  .item .price{margin-left:auto;font-weight:bold;color:var(--dark)}
+
+  .xsell{display:flex;align-items:center;gap:14px;padding:16px 0 16px 16px;border-left:2px solid var(--gold);margin:18px 0 6px}
+  .xsell .ph{width:46px;height:54px;background:var(--tile);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#c2a874;flex:none;font-size:22px}
+  .xsell .h{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+  .xsell .m{color:var(--muted);font-size:12px}
+  .xsell button{margin-left:auto;background:none;border:1px solid var(--dark);border-radius:6px;padding:9px 14px;cursor:pointer;font-size:13px;white-space:nowrap}
+
+  .sum{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;position:sticky;top:20px;height:fit-content}
+  .sum h2{font-size:20px;margin-bottom:6px}
+  .express{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .express button{border:none;border-radius:6px;padding:11px;font-weight:bold;font-size:13px;cursor:pointer}
+  .express .pp{background:#ffc439;color:#142c8e}
+  .express .ap{background:#000;color:#fff}
+  .orsep{text-align:center;font-size:12px;color:var(--muted);margin:6px 0 12px;position:relative}
+  .orsep::before,.orsep::after{content:"";position:absolute;top:50%;width:38%;height:1px;background:var(--line)}
+  .orsep::before{left:0}.orsep::after{right:0}
+  .line{display:flex;justify-content:space-between;font-size:14px;margin:8px 0;color:var(--ink)}
+  .line.total{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:20px;font-weight:bold;color:var(--dark)}
+  .promo{display:flex;gap:8px;margin:14px 0}
+  .promo input{flex:1;border:1px solid var(--line-strong);border-radius:6px;padding:10px;font-size:14px;background:#fff}
+  .promo button{border:1px solid var(--dark);background:none;border-radius:6px;padding:0 16px;cursor:pointer}
+  .checkout{display:block;width:100%;background:var(--dark);color:#fff;border:none;border-radius:7px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:6px;transition:.15s;text-align:center;text-decoration:none}
+  .checkout:hover{background:var(--wine)}
+  .reass{margin-top:16px;font-size:12.5px;color:var(--muted)}
+  .reass div{margin:5px 0}.reass .ic{color:var(--green);font-weight:bold;margin-right:6px}
+  .consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:14px}
+  footer{background:var(--dark);color:#cbbfae;padding:30px 0;font-size:13px;text-align:center;margin-top:20px}
+  @media(max-width:820px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="logo">VINIFERA</a><div style="font-size:14px;color:var(--muted)">🔒 Paiement sécurisé</div></div></header>
+
+<div class="wrap">
+  <h1>Votre panier</h1>
+
+  <div class="freebar">
+    <div class="txt">Plus que <b>23,50 €</b> pour la <b>livraison offerte&nbsp;!</b> (seuil 90&nbsp;€)</div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="item">
+        <div class="ph"><img src="img/cloud-clet-xo.jpg" alt="Cloud & Clet XO"></div>
+        <div><h3>Cloud &amp; Clet XO</h3><div class="m">70 cl · 40° · Bas-Armagnac 10 ans</div>
+          <div class="qty"><button type="button">−</button><span style="padding:0 10px">1</span><button type="button">+</button></div></div>
+        <div class="price">58,00 €</div>
+      </div>
+      <div class="item">
+        <div class="ph"><img src="img/maison-gasco-sauvignon.png" alt="Maison Gascó Sauvignon"></div>
+        <div><h3>Maison Gascó Sauvignon</h3><div class="m">75 cl · Côtes de Gascogne</div>
+          <div class="qty"><button type="button">−</button><span style="padding:0 10px">1</span><button type="button">+</button></div></div>
+        <div class="price">8,50 €</div>
+      </div>
+
+      <div class="xsell">
+        <div class="ph">🥃</div>
+        <div><div class="h">Complétez votre commande</div><b>Coffret 2 verres à dégustation</b><div class="m">L'écrin idéal pour vos Armagnacs</div></div>
+        <button type="button">+ 18,00 €</button>
+      </div>
+    </div>
+
+    <div class="sum">
+      <h2>Récapitulatif</h2>
+      <div style="font-size:13px;color:var(--green)">🚚 Livré entre le 12 et le 14 juin</div>
+
+      <div class="express">
+        <button class="pp" type="button">PayPal</button>
+        <button class="ap" type="button"> Pay</button>
+      </div>
+      <div class="orsep">ou payer par carte</div>
+
+      <div class="line"><span>Sous-total</span><span>66,50 €</span></div>
+      <div class="line"><span>Livraison estimée (éco.)</span><span>5,90 €</span></div>
+      <div class="promo"><input placeholder="Code promo"><button type="button">Appliquer</button></div>
+      <div class="line total"><span>Total TTC</span><span>72,40 €</span></div>
+      <a class="checkout" href="#">Passer la commande</a>
+      <div class="reass">
+        <div><span class="ic">✓</span>Paiement sécurisé : CB, PayPal, Apple&nbsp;Pay</div>
+        <div><span class="ic">✓</span>Emballage renforcé garanti</div>
+        <div><span class="ic">✓</span>Retour sous 14 jours · SAV domaine</div>
+      </div>
+      <label class="consent"><input type="checkbox"> J'accepte de recevoir les offres Vinifera par e-mail (facultatif).</label>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="logo" style="color:#e9c987">VINIFERA</div>
+<div style="margin-top:8px">L'abus d'alcool est dangereux pour la santé. À consommer avec modération. · © 2026 Vinifera Shop</div></div></footer>
+</body>
+</html>
